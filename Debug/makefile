@@ -13,6 +13,7 @@ ORDERED_OBJS += \
 "./ADC.o" \
 "./No_Mcu_Ganv_Grayscale_Sensor.o" \
 "./Uart.o" \
+"./balance.o" \
 "./delay.o" \
 "./ti_msp_dl_config.o" \
 "./startup_mspm0g350x_ticlang.o" \
@@ -23,6 +24,7 @@ ORDERED_OBJS += \
 "./motor.o" \
 "./mpu_port.o" \
 "./oled.o" \
+"./servo.o" \
 $(GEN_CMDS__FLAG) \
 -Wl,-ldevice.cmd.genlibs \
 -Wl,-llibc.a \
@@ -139,15 +141,15 @@ all: $(OBJS) $(GEN_CMDS)
 # Tool invocations
 CCS_ADC_DMA.out: $(OBJS) $(GEN_CMDS)
 	@echo 'Arm Linker - building target: "$@"'
-	"C:/Ti/ccs2050/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/bin/tiarmclang.exe" @"device.opt"  -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -O2 -gdwarf-3 -Wl,-m"CCS_ADC_DMA.map" -Wl,-i"C:/Ti/mspm0_sdk_2_10_00_04/source" -Wl,-i"C:/Users/32225/workspace_ccstheia/ttttttdfg" -Wl,-i"C:/Users/32225/workspace_ccstheia/ttttttdfg/Debug/syscfg" -Wl,-i"C:/Ti/ccs2050/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/lib" -Wl,--diag_wrap=off -Wl,--display_error_number -Wl,--warn_sections -Wl,--xml_link_info="CCS_ADC_DMA_linkInfo.xml" -Wl,--rom_model -o "CCS_ADC_DMA.out" $(ORDERED_OBJS)
+	"C:/Ti/ccs2050/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/bin/tiarmclang.exe" @"device.opt"  -march=thumbv6m -mcpu=cortex-m0plus -mfloat-abi=soft -mlittle-endian -mthumb -O2 -gdwarf-3 -Wl,-m"CCS_ADC_DMA.map" -Wl,-i"C:/Ti/mspm0_sdk_2_10_00_04/source" -Wl,-i"C:/Users/32225/workspace_ccstheia/CHAT_3_xunji+shibie_error_genshui" -Wl,-i"C:/Users/32225/workspace_ccstheia/CHAT_3_xunji+shibie_error_genshui/Debug/syscfg" -Wl,-i"C:/Ti/ccs2050/ccs/tools/compiler/ti-cgt-armllvm_4.0.4.LTS/lib" -Wl,--diag_wrap=off -Wl,--display_error_number -Wl,--warn_sections -Wl,--xml_link_info="CCS_ADC_DMA_linkInfo.xml" -Wl,--rom_model -o "CCS_ADC_DMA.out" $(ORDERED_OBJS)
 	@echo 'Finished building target: "$@"'
 	@echo ' '
 
 # Other Targets
 clean:
 	-$(RM) $(GEN_MISC_FILES__QUOTED)$(GEN_FILES__QUOTED)$(EXE_OUTPUTS__QUOTED)
-	-$(RM) "ADC.o" "No_Mcu_Ganv_Grayscale_Sensor.o" "Uart.o" "delay.o" "ti_msp_dl_config.o" "startup_mspm0g350x_ticlang.o" "inv_mpu.o" "inv_mpu_dmp_motion_driver.o" "key.o" "main.o" "motor.o" "mpu_port.o" "oled.o" 
-	-$(RM) "ADC.d" "No_Mcu_Ganv_Grayscale_Sensor.d" "Uart.d" "delay.d" "ti_msp_dl_config.d" "startup_mspm0g350x_ticlang.d" "inv_mpu.d" "inv_mpu_dmp_motion_driver.d" "key.d" "main.d" "motor.d" "mpu_port.d" "oled.d" 
+	-$(RM) "ADC.o" "No_Mcu_Ganv_Grayscale_Sensor.o" "Uart.o" "balance.o" "delay.o" "ti_msp_dl_config.o" "startup_mspm0g350x_ticlang.o" "inv_mpu.o" "inv_mpu_dmp_motion_driver.o" "key.o" "main.o" "motor.o" "mpu_port.o" "oled.o" "servo.o" 
+	-$(RM) "ADC.d" "No_Mcu_Ganv_Grayscale_Sensor.d" "Uart.d" "balance.d" "delay.d" "ti_msp_dl_config.d" "startup_mspm0g350x_ticlang.d" "inv_mpu.d" "inv_mpu_dmp_motion_driver.d" "key.d" "main.d" "motor.d" "mpu_port.d" "oled.d" "servo.d" 
 	-@echo ' '
 
 .PHONY: all clean dependents
