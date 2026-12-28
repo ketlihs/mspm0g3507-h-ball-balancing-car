@@ -1,0 +1,23 @@
+# CCS / SysConfig build artifacts (keep Debug/ti_msp_dl_config.c/.h)
+Debug/*.o
+Debug/*.d
+Debug/*.out
+Debug/*.map
+Debug/*.opt
+Debug/*.mk
+Debug/*.cmd
+Debug/*.genlibs
+Debug/*.xml
+Debug/Event.dot
+Debug/.clangd/
+Debug/*/
+
+# IDE / clangd cache
+.clangd/
+.settings/
+
+# Nested third-party / unrelated source bundle
+Car_OPEN_src/
+
+# Legacy TI example doc (replaced by README.md)
+README.html
